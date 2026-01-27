@@ -47,12 +47,17 @@ export default function LeafletMap({
         maxZoom: 19,
       });
 
-      // Layer nền (có thể thay bằng satellite như dự án Vue)
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution:
-          '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      }).addTo(mapRef.current);
+      // Layer nền vệ tinh giống dự án Ngọc Hồi Ward
+      const satelliteLayer = L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        {
+          attribution:
+            '&copy; <a href="https://www.esri.com/">Esri</a>, Tiles &copy; Esri',
+          maxZoom: 19,
+        }
+      );
+
+      satelliteLayer.addTo(mapRef.current);
     } else {
       // Nếu map đã tồn tại (ví dụ khi props đổi), chỉ cập nhật view
       mapRef.current.setView(center, zoom);
