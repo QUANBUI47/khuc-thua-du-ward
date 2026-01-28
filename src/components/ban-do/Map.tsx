@@ -42,12 +42,13 @@ export default function Map() {
           <LeafletMap
             center={[20.864, 106.314]}
             zoom={13}
-            sites={historicalSites.map(({ id, name, location, lat, lng }) => ({
+            sites={historicalSites.map(({ id, name, location, lat, lng, image }) => ({
               id,
               name,
               location,
               lat,
               lng,
+              image,
             }))}
           />
         </div>

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
+import { Fullscreen } from "lucide-react";
 import L, { Map as LeafletMapInstance, LayerGroup, Marker } from "leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -10,6 +12,7 @@ type Site = {
   location: string;
   lat: number;
   lng: number;
+  image?: string;
 };
 
 type LeafletMapProps = {
@@ -23,9 +26,20 @@ export default function LeafletMap({
   zoom = 13,
   sites,
 }: LeafletMapProps) {
+  const router = useRouter();
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMapInstance | null>(null);
   const markersLayerRef = useRef<LayerGroup | null>(null);
+
+  const handleFullscreen = () => {
+    if (mapRef.current) {
+      const c = mapRef.current.getCenter();
+      const z = mapRef.current.getZoom();
+      router.push(`/ban-do/full?lat=${c.lat}&lng=${c.lng}&zoom=${z}`);
+    } else {
+      router.push("/ban-do/full");
+    }
+  };
 
   // (Optional) có thể cấu hình lại icon mặc định giống dự án Vue
   // L.Icon.Default.mergeOptions({
@@ -70,18 +84,33 @@ export default function LeafletMap({
       markersLayerRef.current = L.layerGroup().addTo(mapRef.current!);
     }
 
-    const markerIcon = L.divIcon({
+    const markerIcon = L.icon({
+      iconUrl: "/images/map-pin.svg",
+      iconSize: [28, 36],
+      iconAnchor: [14, 36],
+      popupAnchor: [0, -36],
       className: "leaflet-custom-marker",
-      html: '<div style="background:#0D47A1;width:24px;height:24px;border-radius:50%;border:3px solid white;box-shadow:0 2px 5px rgba(0,0,0,0.3);"></div>',
-      iconSize: [24, 24],
-      iconAnchor: [12, 12],
     });
 
+    const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
     sites.forEach((site) => {
       const marker: Marker = L.marker([site.lat, site.lng], { icon: markerIcon });
-      marker.bindPopup(
-        `<b>${site.name}</b><br><span style="font-size:12px">${site.location}</span>`
-      );
+      const imgSrc = site.image?.startsWith("http") ? site.image : baseUrl + (site.image ?? "");
+      const popupBody = site.image
+        ? `<div class="popup-card">
+            <div class="popup-card-img" style="background-image:url('${imgSrc}')"></div>
+            <div class="popup-card-body">
+              <b class="popup-card-title">${site.name}</b>
+              <span class="popup-card-location">📍 ${site.location}</span>
+            </div>
+          </div>`
+        : `<b>${site.name}</b><br><span style="font-size:12px">${site.location}</span>`;
+      marker.bindPopup(popupBody, {
+        maxWidth: 280,
+        minWidth: 280,
+        closeButton: true,
+        className: "leaflet-popup-custom-wrap",
+      });
       markersLayerRef.current!.addLayer(marker);
     });
 
@@ -96,10 +125,20 @@ export default function LeafletMap({
   }, [center, zoom, sites]);
 
   return (
-    <div
-      ref={containerRef}
-      className="w-full h-[400px] rounded-[15px] overflow-hidden z-0"
-      style={{ minHeight: "400px" }}
-    />
+    <div className="relative w-full rounded-[15px]" style={{ height: "600px", minHeight: "600px" }}>
+      <div
+        ref={containerRef}
+        className="w-full h-full rounded-[15px] overflow-hidden z-0"
+        style={{ minHeight: "600px" }}
+      />
+      <button
+        type="button"
+        onClick={handleFullscreen}
+        aria-label="Mở bản đồ toàn màn hình"
+        className="absolute top-3 right-3 z-[1000] flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 bg-white/90 shadow-md transition hover:bg-white hover:shadow-lg"
+      >
+        <Fullscreen size={24} className="text-gray-700" />
+      </button>
+    </div>
   );
 }
