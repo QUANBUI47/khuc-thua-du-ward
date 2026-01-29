@@ -5,7 +5,7 @@ type FullMapPageProps = {
 };
 
 export default async function FullMapPage(props: FullMapPageProps) {
-  const searchParams = await (props.searchParams ?? Promise.resolve({})) as {
+  const searchParams = (await (props.searchParams ?? Promise.resolve({}))) as {
     lat?: string;
     lng?: string;
     zoom?: string;

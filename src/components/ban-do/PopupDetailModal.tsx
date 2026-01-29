@@ -27,30 +27,28 @@ export default function PopupDetailModal({
     ? site.image
     : typeof window !== "undefined"
       ? window.location.origin + (site.image ?? "")
-      : site.image ?? "";
+      : (site.image ?? "");
 
   return (
     <div
+      aria-labelledby="popup-detail-title"
+      aria-modal="true"
       className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50 p-4"
       role="dialog"
-      aria-modal="true"
-      aria-labelledby="popup-detail-title"
     >
       {/* Backdrop clickable, dùng button native để đảm bảo a11y */}
       <button
-        type="button"
         aria-label="Đóng hộp thoại"
         className="absolute inset-0 h-full w-full cursor-default bg-transparent"
+        type="button"
         onClick={onClose}
       />
-      <div
-        className="relative w-full max-w-[800px] h-[600px] overflow-hidden rounded-2xl bg-white shadow-xl"
-      >
+      <div className="relative w-full max-w-[800px] h-[600px] overflow-hidden rounded-2xl bg-white shadow-xl">
         <button
-          type="button"
-          onClick={onClose}
           aria-label="Đóng"
           className="absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white transition hover:bg-black/60"
+          type="button"
+          onClick={onClose}
         >
           <X size={20} />
         </button>
@@ -63,11 +61,14 @@ export default function PopupDetailModal({
         ) : null}
         <div className="flex flex-col justify-between gap-4 p-7 h-[300px]">
           <div className="flex flex-col gap-3">
-            <h2 id="popup-detail-title" className="text-[28px] font-bold text-[#0D47A1]">
+            <h2
+              className="text-[28px] font-bold text-[#0D47A1]"
+              id="popup-detail-title"
+            >
               {site.name}
             </h2>
             <div className="flex items-start gap-2 text-base font-medium text-gray-600">
-              <MapPin size={16} className="mt-0.5 shrink-0 text-[#0D47A1]" />
+              <MapPin className="mt-0.5 shrink-0 text-[#0D47A1]" size={16} />
               <span>{site.location}</span>
             </div>
             <div className="flex items-start gap-2 text-base font-medium text-gray-600">
@@ -76,16 +77,16 @@ export default function PopupDetailModal({
           </div>
           <div className="flex items-center justify-center gap-2">
             <button
+              className="flex-1 rounded-lg bg-[#0D47A1] px-6 py-3 text-base font-medium text-white transition hover:bg-[#0D47A1]/90"
               type="button"
               onClick={onViewOnMap}
-              className="flex-1 rounded-lg bg-[#0D47A1] px-6 py-3 text-base font-medium text-white transition hover:bg-[#0D47A1]/90"
             >
               Xem trên bản đồ
             </button>
             <button
+              className="flex-1 rounded-lg border border-[#0D47A1] bg-white px-6 py-3 text-base text-[#0D47A1] transition hover:bg-[#0D47A1]/5"
               type="button"
               onClick={onViewDetail}
-              className="flex-1 rounded-lg border border-[#0D47A1] bg-white px-6 py-3 text-base text-[#0D47A1] transition hover:bg-[#0D47A1]/5"
             >
               Xem chi tiết đầy đủ
             </button>

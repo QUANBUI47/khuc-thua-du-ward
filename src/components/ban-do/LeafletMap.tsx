@@ -35,6 +35,7 @@ export default function LeafletMap({
     if (mapRef.current) {
       const c = mapRef.current.getCenter();
       const z = mapRef.current.getZoom();
+
       router.push(`/ban-do/full?lat=${c.lat}&lng=${c.lng}&zoom=${z}`);
     } else {
       router.push("/ban-do/full");
@@ -68,7 +69,7 @@ export default function LeafletMap({
           attribution:
             '&copy; <a href="https://www.esri.com/">Esri</a>, Tiles &copy; Esri',
           maxZoom: 19,
-        }
+        },
       );
 
       satelliteLayer.addTo(mapRef.current);
@@ -93,9 +94,14 @@ export default function LeafletMap({
     });
 
     const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
+
     sites.forEach((site) => {
-      const marker: Marker = L.marker([site.lat, site.lng], { icon: markerIcon });
-      const imgSrc = site.image?.startsWith("http") ? site.image : baseUrl + (site.image ?? "");
+      const marker: Marker = L.marker([site.lat, site.lng], {
+        icon: markerIcon,
+      });
+      const imgSrc = site.image?.startsWith("http")
+        ? site.image
+        : baseUrl + (site.image ?? "");
       const popupBody = site.image
         ? `<div class="popup-card">
             <div class="popup-card-img" style="background-image:url('${imgSrc}')"></div>
@@ -105,6 +111,7 @@ export default function LeafletMap({
             </div>
           </div>`
         : `<b>${site.name}</b><br><span style="font-size:12px">${site.location}</span>`;
+
       marker.bindPopup(popupBody, {
         maxWidth: 280,
         minWidth: 280,
@@ -125,19 +132,22 @@ export default function LeafletMap({
   }, [center, zoom, sites]);
 
   return (
-    <div className="relative w-full rounded-[15px]" style={{ height: "600px", minHeight: "600px" }}>
+    <div
+      className="relative w-full rounded-[15px]"
+      style={{ height: "600px", minHeight: "600px" }}
+    >
       <div
         ref={containerRef}
         className="w-full h-full rounded-[15px] overflow-hidden z-0"
         style={{ minHeight: "600px" }}
       />
       <button
-        type="button"
-        onClick={handleFullscreen}
         aria-label="Mở bản đồ toàn màn hình"
         className="absolute top-3 right-3 z-[1000] flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 bg-white/90 shadow-md transition hover:bg-white hover:shadow-lg"
+        type="button"
+        onClick={handleFullscreen}
       >
-        <Fullscreen size={24} className="text-gray-700" />
+        <Fullscreen className="text-gray-700" size={24} />
       </button>
     </div>
   );

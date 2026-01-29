@@ -1,12 +1,5 @@
 "use client";
-import {
-  Hospital,
-  BookOpen,
-  Car,
-  Trees,
-  House,
-  Calendar,
-} from "lucide-react";
+import { Hospital, BookOpen, Car, Trees, House, Calendar } from "lucide-react";
 
 export default function Project() {
   const projects = [
@@ -70,7 +63,10 @@ export default function Project() {
     <div className="w-full py-[80px] max-w-[1200px] bg-white flex items-center justify-center">
       <div className="flex flex-wrap gap-[30px] items-stretch">
         {projects.map((project) => (
-          <div key={project.id} className="site-carousel-item project-card p-[30px] rounded-[15px] flex flex-col gap-[30px] max-w-[374px]">
+          <div
+            key={project.id}
+            className="site-carousel-item project-card p-[30px] rounded-[15px] flex flex-col gap-[30px] max-w-[374px]"
+          >
             <div className="flex items-center justify-center shrink-0">
               <div className="flex items-center justify-center w-[80px] h-[80px] rounded-full bg-[#0D47A1] text-white">
                 {project.icon}
@@ -94,7 +90,6 @@ export default function Project() {
           </div>
         ))}
       </div>
-
     </div>
   );
 }

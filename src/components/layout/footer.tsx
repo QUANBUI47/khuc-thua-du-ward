@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { Input } from "@heroui/input";
 import { Button } from "@heroui/button";
-import { ROUTES } from "@/constants/routes";
 import { Mail } from "lucide-react";
+
+import { ROUTES } from "@/constants/routes";
 
 const quickLinks = [
   { label: "Trang chủ", href: ROUTES.HOME },
@@ -19,7 +20,6 @@ export const Footer = () => {
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
     // TODO: Implement subscribe functionality
-    console.log("Subscribe");
   };
 
   return (
@@ -49,8 +49,8 @@ export const Footer = () => {
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <Link
-                    href={link.href}
                     className="text-base hover:text-accent transition-colors"
+                    href={link.href}
                   >
                     {link.label}
                   </Link>
@@ -69,21 +69,21 @@ export const Footer = () => {
               lòng điền nội dung theo form trên chúng tôi sẽ trả lời trong thời
               gian sớm nhất.
             </p>
-            <form onSubmit={handleSubscribe} className="space-y-3">
+            <form className="space-y-3" onSubmit={handleSubscribe}>
               <Input
-                type="email"
-                placeholder="Nhập email của bạn"
+                required
                 classNames={{
                   inputWrapper: "bg-white/10 border-white/20",
                   input: "text-white placeholder:text-white/70",
                 }}
-                required
+                placeholder="Nhập email của bạn"
+                type="email"
               />
               <Button
-                type="submit"
-                variant="solid"
                 className="w-full font-medium bg-accent hover:bg-accent-dark text-white"
                 startContent={<Mail size={16} />}
+                type="submit"
+                variant="solid"
               >
                 Đăng ký
               </Button>

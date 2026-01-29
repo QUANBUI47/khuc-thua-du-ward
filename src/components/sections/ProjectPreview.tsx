@@ -1,6 +1,5 @@
 import { Button } from "@heroui/button";
-import { ArrowRight, CircleAlert } from "lucide-react";
-import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export default function ProjectPreview() {
@@ -11,7 +10,7 @@ export default function ProjectPreview() {
           <div className="text-[28px] font-semibold text-[#0D47A1]">
             Dự án & Công trình
           </div>
-          <div className="h-0.75 w-15 bg-[#0D47A1] rounded-[10px]"></div>
+          <div className="h-0.75 w-15 bg-[#0D47A1] rounded-[10px]" />
           <div className="text-[17px] text-[#6C757D] text-center pt-[10px]">
             Những dự án đang triển khai tại xã Khúc Thừa Dụ
           </div>
@@ -21,15 +20,15 @@ export default function ProjectPreview() {
           <div className="project-card flex flex-col gap-[40px] items-center justify-center">
             <div className="bg-[#0D47A1] rounded-full flex items-center justify-center w-[80px] h-[80px] text-white">
               <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="32"
-                height="32"
-                viewBox="0 0 24 24"
                 fill="none"
+                height="32"
                 stroke="currentColor"
-                strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+                width="32"
+                xmlns="http://www.w3.org/2000/svg"
               >
                 <path d="M3 12h18M3 6h18M3 18h18" />
               </svg>
@@ -48,15 +47,15 @@ export default function ProjectPreview() {
           <div className="project-card flex flex-col gap-[40px] items-center justify-center">
             <div className="bg-[#0D47A1] rounded-full flex items-center justify-center w-[80px] h-[80px] text-white">
               <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="32"
-                height="32"
-                viewBox="0 0 24 24"
                 fill="none"
+                height="32"
                 stroke="currentColor"
-                strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+                width="32"
+                xmlns="http://www.w3.org/2000/svg"
               >
                 <path d="M3 12h18M3 6h18M3 18h18" />
               </svg>
@@ -75,15 +74,15 @@ export default function ProjectPreview() {
           <div className="project-card flex flex-col gap-[40px] items-center justify-center">
             <div className="bg-[#0D47A1] rounded-full flex items-center justify-center w-[80px] h-[80px] text-white">
               <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="32"
-                height="32"
-                viewBox="0 0 24 24"
                 fill="none"
+                height="32"
                 stroke="currentColor"
-                strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+                width="32"
+                xmlns="http://www.w3.org/2000/svg"
               >
                 <path d="M3 12h18M3 6h18M3 18h18" />
               </svg>
@@ -102,11 +101,11 @@ export default function ProjectPreview() {
         </div>
         <div className="flex items-center justify-center pt-[40px]">
           <Button
-            variant="solid"
-            startContent={<ArrowRight size={18} />}
-            className="bg-[#0D47A1] hover:bg-[#0D47A1]/80 text-white text-base font-medium flex items-center justify-center gap-2 rounded-full px-5 py-5"
             as={Link}
+            className="bg-[#0D47A1] hover:bg-[#0D47A1]/80 text-white text-base font-medium flex items-center justify-center gap-2 rounded-full px-5 py-5"
             href="/du-an"
+            startContent={<ArrowRight size={18} />}
+            variant="solid"
           >
             XEM TẤT CẢ DỰ ÁN
           </Button>

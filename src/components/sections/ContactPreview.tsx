@@ -7,7 +7,6 @@ export default function ContactPreview() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // TODO: Implement form submission
-    console.log("Form submitted");
     alert("Cảm ơn bạn đã đăng ký! Chúng tôi sẽ liên hệ với bạn sớm nhất.");
   };
 
@@ -26,7 +25,8 @@ export default function ContactPreview() {
       <div
         className="absolute inset-0 z-0"
         style={{
-          background: "linear-gradient(135deg, rgba(15, 23, 42, 0.7), rgba(30, 41, 59, 0.65))",
+          background:
+            "linear-gradient(135deg, rgba(15, 23, 42, 0.7), rgba(30, 41, 59, 0.65))",
         }}
       />
       {/* Container với z-index để hiển thị trên overlay */}
@@ -45,46 +45,46 @@ export default function ContactPreview() {
         <form className="form-lien-he" onSubmit={handleSubmit}>
           <div className="grid grid-cols-2 gap-5 w-full">
             <Input
-              type="text"
-              placeholder="Họ và tên..."
               classNames={{
                 base: "register-input-base",
                 inputWrapper: "register-input-wrapper",
                 input: "register-input-input",
               }}
+              placeholder="Họ và tên..."
+              type="text"
             />
             <Input
-              type="tel"
-              placeholder="Số điện thoại..."
               classNames={{
                 base: "register-input-base",
                 inputWrapper: "register-input-wrapper",
                 input: "register-input-input",
               }}
+              placeholder="Số điện thoại..."
+              type="tel"
             />
           </div>
           <Input
-            type="email"
-            placeholder="Địa chỉ email..."
             classNames={{
               base: "register-input-base",
               inputWrapper: "register-input-wrapper",
               input: "register-input-input",
             }}
+            placeholder="Địa chỉ email..."
+            type="email"
           />
           <Textarea
-            placeholder="Nội dung liên hệ..."
             classNames={{
               base: "register-textarea-base",
               inputWrapper: "register-textarea-wrapper",
               input: "register-textarea-input",
             }}
+            placeholder="Nội dung liên hệ..."
           />
           <div className="flex justify-center w-full mt-5">
             <Button
+              className="bg-[#0D47A1] hover:bg-[#0D47A1]/80 text-white text-base font-medium flex items-center justify-center gap-2 rounded-[30px] py-3 px-10 min-h-[50px] min-w-[200px]"
               type="submit"
               variant="solid"
-              className="bg-[#0D47A1] hover:bg-[#0D47A1]/80 text-white text-base font-medium flex items-center justify-center gap-2 rounded-[30px] py-3 px-10 min-h-[50px] min-w-[200px]"
             >
               ĐĂNG KÝ
             </Button>

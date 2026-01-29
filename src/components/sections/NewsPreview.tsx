@@ -11,17 +11,17 @@ export default function NewsPreview() {
           <div className="text-[28px] font-semibold text-[#0D47A1]">
             Tin tức nổi bật
           </div>
-          <div className="h-0.75 w-15 bg-[#0D47A1] rounded-[10px]"></div>
+          <div className="h-0.75 w-15 bg-[#0D47A1] rounded-[10px]" />
         </div>
         <div className="flex flex-col gap-[20px]">
           {/* ĐÂY LÀ PHẦN TIN TỨC NỔI BẬT SAU DÙNG API */}
           <div className="flex items-start justify-start gap-[30px]">
             <Image
-              src="/images/new.jpg"
               alt="news1"
-              width={220}
-              height={165}
               className="object-cover rounded-[10px]"
+              height={165}
+              src="/images/new.jpg"
+              width={220}
             />
             <div className="text-[17px] text-[#6C757D]">
               NÔNG DÂN XÃ KHÚC THỪA DỤ TÍCH CỰC BẢO VỆ MÔI TRƯỜNG, LẬP THÀNH
@@ -30,11 +30,11 @@ export default function NewsPreview() {
           </div>
           <div className="flex items-start justify-start gap-[30px]">
             <Image
-              src="/images/new2.jpg"
               alt="news1"
-              width={220}
-              height={165}
               className="object-cover rounded-[10px]"
+              height={165}
+              src="/images/new2.jpg"
+              width={220}
             />
             <div className="text-[17px] text-[#6C757D]">
               ĐẢNG ỦY XÃ KHÚC THỪA DỤ TRAO HUY HIỆU ĐẢNG, TỔNG KẾT CÔNG TÁC NĂM
@@ -43,11 +43,11 @@ export default function NewsPreview() {
           </div>
           <div className="flex items-start justify-start gap-[30px]">
             <Image
-              src="/images/new3.jpg"
               alt="news1"
-              width={220}
-              height={165}
               className="object-cover rounded-[10px]"
+              height={165}
+              src="/images/new3.jpg"
+              width={220}
             />
             <div className="text-[17px] text-[#6C757D]">
               UBND XÃ KHÚC THỪA DỤ CÔNG BỐ QUYẾT DỊNH BỔ NHIỆM PHÓ HIỆU TRƯỞNG
@@ -57,11 +57,11 @@ export default function NewsPreview() {
         </div>
         <div className="flex items-center justify-center pt-[40px]">
           <Button
-            variant="solid"
-            startContent={<CircleAlert size={18} />}
-            className="bg-[#0D47A1] hover:bg-[#0D47A1]/80 text-white text-base font-medium flex items-center justify-center gap-2 rounded-full px-5 py-5"
             as={Link}
+            className="bg-[#0D47A1] hover:bg-[#0D47A1]/80 text-white text-base font-medium flex items-center justify-center gap-2 rounded-full px-5 py-5"
             href="/tin-tuc"
+            startContent={<CircleAlert size={18} />}
+            variant="solid"
           >
             XEM THÊM
           </Button>

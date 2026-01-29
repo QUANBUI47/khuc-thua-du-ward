@@ -27,7 +27,7 @@ export const FloatButtons = () => {
         className={clsx(
           "bg-[#8eb22b] hover:bg-[#7aa325]",
           "text-white transition-all hover:scale-105",
-          "flex items-center gap-2 font-medium"
+          "flex items-center gap-2 font-medium",
         )}
         radius="full"
         onClick={handleZalo}
@@ -42,7 +42,7 @@ export const FloatButtons = () => {
         className={clsx(
           "bg-[#1877F2] hover:bg-[#1565C0]",
           "text-white transition-all hover:scale-105",
-          "flex items-center gap-2 font-medium"
+          "flex items-center gap-2 font-medium",
         )}
         radius="full"
         onClick={handleFacebook}
@@ -57,7 +57,7 @@ export const FloatButtons = () => {
         className={clsx(
           "bg-danger hover:bg-danger-dark",
           "text-white transition-all hover:scale-105",
-          "flex items-center gap-2 font-medium"
+          "flex items-center gap-2 font-medium",
         )}
         radius="full"
         onClick={handleHotline}

@@ -1,9 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { MapPin, ArrowLeft } from "lucide-react";
-import { ROUTES } from "@/constants/routes";
+import { MapPin } from "lucide-react";
 import { Divider } from "@heroui/divider";
 import { Button } from "@heroui/button";
 
@@ -21,7 +19,9 @@ type HistoricalSitesDetailProps = {
   site: HistoricalSiteDetail;
 };
 
-export default function HistoricalSitesDetail({ site }: HistoricalSitesDetailProps) {
+export default function HistoricalSitesDetail({
+  site,
+}: HistoricalSitesDetailProps) {
   return (
     <div className="flex flex-col items-center justify-center overflow-hidden relative">
       {/* Hero giống trang /ban-do nhưng dùng ảnh di tích */}
@@ -51,37 +51,59 @@ export default function HistoricalSitesDetail({ site }: HistoricalSitesDetailPro
       {/* Nội dung chi tiết bên dưới hero */}
       <div className="w-full bg-white grid grid-cols-3 gap-[40px] items-center justify-center max-w-[1200px] py-[80px]">
         <div className="col-span-2 p-[30px] flex flex-col gap-[20px] rounded-[15px] bg-white shadow-lg">
-          <div className="flex items-center justify-center w-full h-[500px] rounded-[15px] shrink-0"
-            style={{ backgroundImage: `url(${site.image})`, backgroundSize: "cover", backgroundPosition: "center" }}>
-          </div>
-          <div className="text-[28px] font-bold text-[#0D47A1]">{site.name}</div>
-          <div className="flex items-center gap-[10px]">
-            <MapPin size={16} className="shrink-0 text-[#495057]" />
-            <span className="text-[17px] font-medium text-[#777777]">{site.location}</span>
-          </div>
-          <Divider
-            className="w-full"
+          <div
+            className="flex items-center justify-center w-full h-[500px] rounded-[15px] shrink-0"
+            style={{
+              backgroundImage: `url(${site.image})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
           />
-          <div className="text-[16px] font-normal text-[#495057]">{site.description}</div>
+          <div className="text-[28px] font-bold text-[#0D47A1]">
+            {site.name}
+          </div>
+          <div className="flex items-center gap-[10px]">
+            <MapPin className="shrink-0 text-[#495057]" size={16} />
+            <span className="text-[17px] font-medium text-[#777777]">
+              {site.location}
+            </span>
+          </div>
+          <Divider className="w-full" />
+          <div className="text-[16px] font-normal text-[#495057]">
+            {site.description}
+          </div>
         </div>
         <div className="col-span-1 flex flex-col gap-[15px] bg-white">
           <div className="p-[30px] rounded-[15px] bg-white shadow-lg flex flex-col text-start gap-5">
-            <div className="text-[20px] font-bold text-[#0D47A1]">Thông tin di tích</div>
-            <div className="flex items-center gap-2 min-w-0">
-              <span className="text-[17px] font-medium text-[#333333] shrink-0 whitespace-nowrap">Địa điểm:</span>
-              <span className="text-[17px] font-medium text-[#777777] truncate">{site.location}</span>
+            <div className="text-[20px] font-bold text-[#0D47A1]">
+              Thông tin di tích
             </div>
-            <Divider
-              className="w-full"
-            />
             <div className="flex items-center gap-2 min-w-0">
-              <span className="text-[17px] font-medium text-[#333333] shrink-0 whitespace-nowrap">Loại di tích:</span>
-              <span className="text-[17px] font-medium text-[#777777] truncate">Di tích lịch sử-Văn hóa</span>
+              <span className="text-[17px] font-medium text-[#333333] shrink-0 whitespace-nowrap">
+                Địa điểm:
+              </span>
+              <span className="text-[17px] font-medium text-[#777777] truncate">
+                {site.location}
+              </span>
+            </div>
+            <Divider className="w-full" />
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="text-[17px] font-medium text-[#333333] shrink-0 whitespace-nowrap">
+                Loại di tích:
+              </span>
+              <span className="text-[17px] font-medium text-[#777777] truncate">
+                Di tích lịch sử-Văn hóa
+              </span>
             </div>
           </div>
           <div className="p-[30px] rounded-[15px] bg-white shadow-lg flex flex-col text-start gap-5">
-            <div className="text-[20px] font-bold text-[#0D47A1]">Xem trên bản đồ</div>
-            <Link href={`/ban-do/full?lat=${site.lat}&lng=${site.lng}&zoom=18`} className="w-full">
+            <div className="text-[20px] font-bold text-[#0D47A1]">
+              Xem trên bản đồ
+            </div>
+            <Link
+              className="w-full"
+              href={`/ban-do/full?lat=${site.lat}&lng=${site.lng}&zoom=18`}
+            >
               <Button
                 className="text-[14px] bg-[#337AB7] text-white px-3 py-[6px] rounded-[10px]"
                 color="primary"

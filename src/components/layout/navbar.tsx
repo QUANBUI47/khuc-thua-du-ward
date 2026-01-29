@@ -47,6 +47,7 @@ export const Navbar = () => {
     };
 
     window.addEventListener("scroll", handleScroll);
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -60,16 +61,16 @@ export const Navbar = () => {
 
   return (
     <HeroUINavbar
-      maxWidth="xl"
-      position="static"
-      isBlurred={false}
-      height={90}
       className={clsx(
         "transition-all duration-300 fixed top-0 left-0 right-0 z-50",
         isScrolled
           ? "bg-gradient-to-r from-primary via-primary-dark to-primary"
-          : "bg-transparent"
+          : "bg-transparent",
       )}
+      height={90}
+      isBlurred={false}
+      maxWidth="xl"
+      position="static"
     >
       <NavbarContent className="basis-1/5 sm:basis-full" justify="start">
         <NavbarBrand as="li" className="gap-3 max-w-fit">
@@ -84,19 +85,19 @@ export const Navbar = () => {
                 </div>
               ) : (
                 <Image
-                  src="/images/quoc-huy.png"
-                  alt="Quốc huy Việt Nam"
-                  width={64}
-                  height={64}
-                  className="object-contain"
-                  onError={() => setLogoError(true)}
                   unoptimized
+                  alt="Quốc huy Việt Nam"
+                  className="object-contain"
+                  height={64}
+                  src="/images/quoc-huy.png"
+                  width={64}
+                  onError={() => setLogoError(true)}
                 />
               )}
             </div>
             <p
               className={clsx(
-                "font-bold text-base text-white hidden sm:block transition-colors"
+                "font-bold text-base text-white hidden sm:block transition-colors",
               )}
             >
               KHÚC THỪA DỤ
@@ -106,6 +107,7 @@ export const Navbar = () => {
         <ul className="hidden lg:flex gap-3 justify-start ml-2">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
+
             return (
               <NavbarItem key={item.href}>
                 <NextLink
@@ -118,7 +120,7 @@ export const Navbar = () => {
                         : "text-white bg-white/15 font-bold shadow-sm"
                       : isScrolled
                         ? "text-white/80 hover:text-white hover:bg-white/15"
-                        : "text-white/80 hover:text-white hover:bg-white/15"
+                        : "text-white/80 hover:text-white hover:bg-white/15",
                   )}
                   color="foreground"
                   href={item.href}
@@ -136,30 +138,30 @@ export const Navbar = () => {
         justify="end"
       >
         <NavbarItem className="hidden lg:flex">
-          <form onSubmit={handleSearch} className="flex items-center gap-2">
+          <form className="flex items-center gap-2" onSubmit={handleSearch}>
             <Input
               classNames={{
                 base: "max-w-full sm:max-w-[12rem] h-11",
                 mainWrapper: "h-full",
                 input: clsx(
                   "text-base",
-                  isScrolled ? "text-white placeholder:text-white/70" : ""
+                  isScrolled ? "text-white placeholder:text-white/70" : "",
                 ),
                 inputWrapper: clsx(
                   "h-full font-normal transition-colors",
                   isScrolled
                     ? "bg-white/20 border-white/30 text-white"
-                    : "bg-default-100 dark:bg-default-50 text-default-500"
+                    : "bg-default-100 dark:bg-default-50 text-default-500",
                 ),
               }}
               placeholder="Tìm kiếm..."
               size="md"
               startContent={
                 <Search
-                  size={20}
                   className={clsx(
-                    isScrolled ? "text-white/70" : "text-default-400"
+                    isScrolled ? "text-white/70" : "text-default-400",
                   )}
+                  size={20}
                 />
               }
               type="search"
@@ -170,18 +172,18 @@ export const Navbar = () => {
         </NavbarItem>
         <NavbarItem>
           <Button
-            as={NextLink}
-            href={ROUTES.LOGIN}
-            variant="solid"
-            size="md"
             aria-label="Đăng nhập"
+            as={NextLink}
             className={clsx(
               "font-medium text-base transition-all duration-200 border-0",
               isScrolled
                 ? "bg-white/20 text-white hover:bg-white/30 backdrop-blur-sm"
-                : "bg-primary text-white hover:bg-primary-dark shadow-md hover:shadow-lg"
+                : "bg-primary text-white hover:bg-primary-dark shadow-md hover:shadow-lg",
             )}
+            href={ROUTES.LOGIN}
+            size="md"
             startContent={<LogIn size={18} />}
+            variant="solid"
           >
             Đăng nhập
           </Button>
@@ -191,18 +193,18 @@ export const Navbar = () => {
       <NavbarContent className="md:hidden basis-1 pl-4" justify="end">
         <NavbarItem>
           <Button
-            as={NextLink}
-            href={ROUTES.LOGIN}
-            variant="solid"
-            size="md"
             aria-label="Đăng nhập"
+            as={NextLink}
             className={clsx(
               "font-medium text-base transition-all duration-200 border-0",
               isScrolled
                 ? "bg-white/20 text-white hover:bg-white/30 backdrop-blur-sm"
-                : "bg-primary text-white hover:bg-primary-dark shadow-md hover:shadow-lg"
+                : "bg-primary text-white hover:bg-primary-dark shadow-md hover:shadow-lg",
             )}
+            href={ROUTES.LOGIN}
+            size="md"
             startContent={<LogIn size={18} />}
+            variant="solid"
           >
             Đăng nhập
           </Button>
@@ -216,7 +218,7 @@ export const Navbar = () => {
         <div className="mx-4 mt-2 flex flex-col gap-2">
           {/* Search in mobile menu */}
           <NavbarMenuItem className="mb-2">
-            <form onSubmit={handleSearch} className="w-full">
+            <form className="w-full" onSubmit={handleSearch}>
               <Input
                 classNames={{
                   base: "w-full",
@@ -227,7 +229,7 @@ export const Navbar = () => {
                 }}
                 placeholder="Tìm kiếm..."
                 size="md"
-                startContent={<Search size={20} className="text-default-400" />}
+                startContent={<Search className="text-default-400" size={20} />}
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -236,13 +238,14 @@ export const Navbar = () => {
           </NavbarMenuItem>
           {navItems.map((item, index) => {
             const isActive = pathname === item.href;
+
             return (
               <NavbarMenuItem key={`${item.href}-${index}`}>
                 <Link
                   as={NextLink}
-                  href={item.href}
-                  color={isActive ? "primary" : "foreground"}
                   className={clsx("w-full", isActive && "font-bold")}
+                  color={isActive ? "primary" : "foreground"}
+                  href={item.href}
                   size="lg"
                 >
                   {item.label}

@@ -1,5 +1,7 @@
 "use client";
 
+import type { Map as LeafletMapType, Marker as LeafletMarker } from "leaflet";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -10,7 +12,7 @@ import {
   Minus,
   Plus,
 } from "lucide-react";
-import type { Map as LeafletMapType, Marker as LeafletMarker } from "leaflet";
+
 import PopupDetailModal from "./PopupDetailModal";
 
 type HistoricalSite = {
@@ -31,7 +33,8 @@ const historicalSites: HistoricalSite[] = [
     lat: 20.866,
     lng: 106.316,
     image: "/images/khuc-thua-du.jpg",
-    description: "Đền thờ Khúc Thừa Dụ là một địa điểm lịch sử và văn hóa quan trọng của Hải Phòng. Đền thờ được xây dựng vào thế kỷ 19, nằm trong khuôn viên của một ngôi đền lớn và được coi là một trong những biểu tượng của văn hóa Hải Phòng.",
+    description:
+      "Đền thờ Khúc Thừa Dụ là một địa điểm lịch sử và văn hóa quan trọng của Hải Phòng. Đền thờ được xây dựng vào thế kỷ 19, nằm trong khuôn viên của một ngôi đền lớn và được coi là một trong những biểu tượng của văn hóa Hải Phòng.",
   },
   {
     id: 2,
@@ -40,7 +43,8 @@ const historicalSites: HistoricalSite[] = [
     lat: 20.862,
     lng: 106.312,
     image: "/images/cucbo.jpg",
-    description: "Đình Cúc Bồ là một địa điểm lịch sử và văn hóa quan trọng của Hải Phòng. Đình Cúc Bồ được xây dựng vào thế kỷ 19, nằm trong khuôn viên của một ngôi đền lớn và được coi là một trong những biểu tượng của văn hóa Hải Phòng.",
+    description:
+      "Đình Cúc Bồ là một địa điểm lịch sử và văn hóa quan trọng của Hải Phòng. Đình Cúc Bồ được xây dựng vào thế kỷ 19, nằm trong khuôn viên của một ngôi đền lớn và được coi là một trong những biểu tượng của văn hóa Hải Phòng.",
   },
 ];
 
@@ -57,7 +61,8 @@ export default function FullMap({ center, zoom }: FullMapProps) {
   const markersRef = useRef<LeafletMarker[]>([]);
   const [selectedSite, setSelectedSite] = useState<HistoricalSite | null>(null);
   const [modalSite, setModalSite] = useState<HistoricalSite | null>(null);
-  const openModalRef = useRef<(s: HistoricalSite) => void>(() => { });
+  const openModalRef = useRef<(s: HistoricalSite) => void>(() => {});
+
   openModalRef.current = (s) => setModalSite(s);
 
   const goBack = useCallback(() => {
@@ -79,10 +84,10 @@ export default function FullMap({ center, zoom }: FullMapProps) {
         mapRef.current!.setView(
           [pos.coords.latitude, pos.coords.longitude],
           16,
-          { animate: true }
+          { animate: true },
         );
       },
-      () => alert("Không thể lấy vị trí của bạn")
+      () => alert("Không thể lấy vị trí của bạn"),
     );
   }, []);
 
@@ -95,8 +100,11 @@ export default function FullMap({ center, zoom }: FullMapProps) {
     });
     setTimeout(() => {
       const m = markersRef.current.find(
-        (mk) => (mk as unknown as { siteData?: HistoricalSite }).siteData?.id === site.id
+        (mk) =>
+          (mk as unknown as { siteData?: HistoricalSite }).siteData?.id ===
+          site.id,
       );
+
       if (m) m.openPopup();
     }, 600);
   }, []);
@@ -111,9 +119,11 @@ export default function FullMap({ center, zoom }: FullMapProps) {
   useEffect(() => {
     const prevBody = document.body.style.overflow;
     const prevHtml = document.documentElement.style.overflow;
+
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
     document.body.setAttribute("data-full-map-open", "true");
+
     return () => {
       document.body.style.overflow = prevBody;
       document.documentElement.style.overflow = prevHtml;
@@ -130,6 +140,7 @@ export default function FullMap({ center, zoom }: FullMapProps) {
 
     (async () => {
       const L = (await import("leaflet")).default;
+
       // @ts-expect-error – CSS import, bundler handles it
       await import("leaflet/dist/leaflet.css");
       if (cancelled || !containerRef.current) return;
@@ -141,7 +152,10 @@ export default function FullMap({ center, zoom }: FullMapProps) {
       }
       markersRef.current = [];
 
-      const container = containerRef.current as HTMLElement & { _leaflet_id?: number };
+      const container = containerRef.current as HTMLElement & {
+        _leaflet_id?: number;
+      };
+
       if (container._leaflet_id != null) {
         // Leaflet gắn id lên DOM node; xóa để init lại an toàn
         delete (container as unknown as { _leaflet_id?: number })._leaflet_id;
@@ -155,6 +169,7 @@ export default function FullMap({ center, zoom }: FullMapProps) {
         maxZoom: 19,
         dragging: true,
       });
+
       mapRef.current = map;
 
       const satellite = L.tileLayer(
@@ -163,8 +178,9 @@ export default function FullMap({ center, zoom }: FullMapProps) {
           attribution:
             '&copy; <a href="https://www.esri.com/">Esri</a>, Tiles &copy; Esri',
           maxZoom: 19,
-        }
+        },
       );
+
       satellite.addTo(map);
 
       const base = typeof window !== "undefined" ? window.location.origin : "";
@@ -177,7 +193,9 @@ export default function FullMap({ center, zoom }: FullMapProps) {
       });
 
       const markers: LeafletMarker[] = [];
-      const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
+      const baseUrl =
+        typeof window !== "undefined" ? window.location.origin : "";
+
       historicalSites.forEach((site) => {
         const marker = L.marker([site.lat, site.lng], { icon }).addTo(map);
         const imgSrc = site.image?.startsWith("http")
@@ -192,6 +210,7 @@ export default function FullMap({ center, zoom }: FullMapProps) {
               </div>
             </div>`
           : `<div class="popup-card-clickable" data-site-id="${site.id}" role="button" tabindex="0" style="cursor:pointer;padding:4px 0"><b>${site.name}</b><br><span class="popup-card-location">${site.location}</span></div>`;
+
         marker.bindPopup(popupBody, {
           maxWidth: 280,
           minWidth: 280,
@@ -208,11 +227,16 @@ export default function FullMap({ center, zoom }: FullMapProps) {
       if (popupPaneEl) {
         onPopupPaneClick = (e: MouseEvent) => {
           const target = e.target as HTMLElement;
+
           if (target.closest?.(".leaflet-popup-close-button")) return;
-          const siteEl = target.closest?.("[data-site-id]") as HTMLElement | null;
+          const siteEl = target.closest?.(
+            "[data-site-id]",
+          ) as HTMLElement | null;
+
           if (!siteEl) return;
           const id = siteEl.getAttribute("data-site-id");
           const site = historicalSites.find((s) => s.id === Number(id));
+
           if (!site) return;
           e.preventDefault();
           e.stopPropagation();
@@ -248,9 +272,9 @@ export default function FullMap({ center, zoom }: FullMapProps) {
     >
       {/* Map full màn hình - z-index thấp nhưng vẫn nhận pointer events */}
       <div
-        id="map-fullscreen"
         ref={containerRef}
         className="absolute inset-0 w-full h-full"
+        id="map-fullscreen"
       />
 
       {/* Thanh trên: cao cố định, pointer-events-none; chỉ nút mới bắt event */}
@@ -260,34 +284,34 @@ export default function FullMap({ center, zoom }: FullMapProps) {
       >
         <div className="pointer-events-auto flex gap-2">
           <button
+            className="flex h-10 w-10 items-center justify-center rounded-lg bg-white shadow-md transition hover:bg-[#0D47A1] hover:text-white"
+            title="Vị trí của tôi"
             type="button"
             onClick={locateUser}
-            title="Vị trí của tôi"
-            className="flex h-10 w-10 items-center justify-center rounded-lg bg-white shadow-md transition hover:bg-[#0D47A1] hover:text-white"
           >
             <MapPin size={20} />
           </button>
           <button
+            className="flex h-10 w-10 items-center justify-center rounded-lg bg-white shadow-md transition hover:bg-[#0D47A1] hover:text-white"
+            title="Phóng to"
             type="button"
             onClick={zoomIn}
-            title="Phóng to"
-            className="flex h-10 w-10 items-center justify-center rounded-lg bg-white shadow-md transition hover:bg-[#0D47A1] hover:text-white"
           >
             <Plus size={20} />
           </button>
           <button
+            className="flex h-10 w-10 items-center justify-center rounded-lg bg-white shadow-md transition hover:bg-[#0D47A1] hover:text-white"
+            title="Thu nhỏ"
             type="button"
             onClick={zoomOut}
-            title="Thu nhỏ"
-            className="flex h-10 w-10 items-center justify-center rounded-lg bg-white shadow-md transition hover:bg-[#0D47A1] hover:text-white"
           >
             <Minus size={20} />
           </button>
           <button
+            className="flex h-10 w-10 items-center justify-center rounded-lg bg-white shadow-md transition hover:bg-[#0D47A1] hover:text-white"
+            title="Quay lại"
             type="button"
             onClick={goBack}
-            title="Quay lại"
-            className="flex h-10 w-10 items-center justify-center rounded-lg bg-white shadow-md transition hover:bg-[#0D47A1] hover:text-white"
           >
             <ArrowLeft size={20} />
           </button>
@@ -300,10 +324,10 @@ export default function FullMap({ center, zoom }: FullMapProps) {
         style={{ height: "11rem" }}
       >
         <button
-          type="button"
-          onClick={() => scrollCarousel(-1)}
           aria-label="Trước"
           className="pointer-events-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white shadow-md transition hover:bg-[#0D47A1] hover:text-white"
+          type="button"
+          onClick={() => scrollCarousel(-1)}
         >
           <ChevronLeft size={20} />
         </button>
@@ -315,13 +339,14 @@ export default function FullMap({ center, zoom }: FullMapProps) {
           {historicalSites.map((site) => (
             <button
               key={site.id}
+              className={`flex shrink-0 flex-col overflow-hidden rounded-xl bg-white shadow transition hover:-translate-y-1 hover:shadow-lg ${
+                selectedSite?.id === site.id
+                  ? "ring-1 ring-[#0D47A1] shadow-[#0D47A1]/30"
+                  : ""
+              }`}
+              style={{ width: "180px" }}
               type="button"
               onClick={() => focusOnSite(site)}
-              className={`flex shrink-0 flex-col overflow-hidden rounded-xl bg-white shadow transition hover:-translate-y-1 hover:shadow-lg ${selectedSite?.id === site.id
-                ? "ring-1 ring-[#0D47A1] shadow-[#0D47A1]/30"
-                : ""
-                }`}
-              style={{ width: "180px" }}
             >
               {site.image ? (
                 <div
@@ -334,7 +359,7 @@ export default function FullMap({ center, zoom }: FullMapProps) {
                 />
               ) : null}
               <div className="flex items-center gap-2 p-3">
-                <MapPin size={14} className="shrink-0 text-[#0D47A1]" />
+                <MapPin className="shrink-0 text-[#0D47A1]" size={14} />
                 <span className="truncate text-left text-sm font-semibold text-gray-800">
                   {site.name}
                 </span>
@@ -343,10 +368,10 @@ export default function FullMap({ center, zoom }: FullMapProps) {
           ))}
         </div>
         <button
-          type="button"
-          onClick={() => scrollCarousel(1)}
           aria-label="Sau"
           className="pointer-events-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white shadow-md transition hover:bg-[#0D47A1] hover:text-white"
+          type="button"
+          onClick={() => scrollCarousel(1)}
         >
           <ChevronRight size={20} />
         </button>
@@ -354,16 +379,24 @@ export default function FullMap({ center, zoom }: FullMapProps) {
 
       {modalSite && (
         <PopupDetailModal
-          site={{ id: modalSite.id, name: modalSite.name, location: modalSite.location, description: modalSite.description, image: modalSite.image }}
-          onClose={() => setModalSite(null)}
-          onViewOnMap={() => {
-            if (modalSite && mapRef.current) {
-              mapRef.current.setView([modalSite.lat, modalSite.lng], 18, { animate: true });
-            }
-            setModalSite(null);
+          site={{
+            id: modalSite.id,
+            name: modalSite.name,
+            location: modalSite.location,
+            description: modalSite.description,
+            image: modalSite.image,
           }}
+          onClose={() => setModalSite(null)}
           onViewDetail={() => {
             if (modalSite?.id) router.push(`/di-tich-lich-su/${modalSite.id}`);
+            setModalSite(null);
+          }}
+          onViewOnMap={() => {
+            if (modalSite && mapRef.current) {
+              mapRef.current.setView([modalSite.lat, modalSite.lng], 18, {
+                animate: true,
+              });
+            }
             setModalSite(null);
           }}
         />

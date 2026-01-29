@@ -1,8 +1,5 @@
 "use client";
-import {
-  Calendar,
-  Newspaper,
-} from "lucide-react";
+import { Calendar, Newspaper } from "lucide-react";
 
 export default function News() {
   const newsList = [
@@ -54,7 +51,10 @@ export default function News() {
     <div className="w-full py-[80px] bg-white flex items-center justify-center">
       <div className="w-full max-w-[1200px] flex flex-wrap gap-[30px] items-stretch">
         {newsList.map((news) => (
-          <div key={news.id} className="site-carousel-item flex flex-col gap-[30px] px-[30px] py-[40px] rounded-[15px] border border-gray-300 max-w-[374px]">
+          <div
+            key={news.id}
+            className="site-carousel-item flex flex-col gap-[30px] px-[30px] py-[40px] rounded-[15px] border border-gray-300 max-w-[374px]"
+          >
             <div className="flex items-center justify-center w-full shrink-0">
               <div className="flex items-center justify-center w-[80px] h-[80px] rounded-full bg-[#0D47A1] text-white">
                 <Newspaper />
@@ -75,7 +75,6 @@ export default function News() {
           </div>
         ))}
       </div>
-
     </div>
   );
 }
