@@ -35,11 +35,16 @@ export default function PopupDetailModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="popup-detail-title"
-      onClick={onClose}
     >
+      {/* Backdrop clickable, dùng button native để đảm bảo a11y */}
+      <button
+        type="button"
+        aria-label="Đóng hộp thoại"
+        className="absolute inset-0 h-full w-full cursor-default bg-transparent"
+        onClick={onClose}
+      />
       <div
         className="relative w-full max-w-[800px] h-[600px] overflow-hidden rounded-2xl bg-white shadow-xl"
-        onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
