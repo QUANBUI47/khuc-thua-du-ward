@@ -28,6 +28,7 @@ export default function Home() {
             NÔNG THÔN MỚI - ĐÔ THỊ VĂN MINH
           </p>
         </div>
+        <div>hello, AATROX FROM MERGE B</div>
       </div>
       <AboutPreview />
       <NewsPreview />
