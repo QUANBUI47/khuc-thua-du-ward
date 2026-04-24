@@ -28,7 +28,7 @@ export default function Home() {
             NÔNG THÔN MỚI - ĐÔ THỊ VĂN MINH
           </p>
         </div>
-        <div>hello, from Merge A</div>
+        <div>hello, Merge A + MERGE B</div>
       </div>
       <AboutPreview />
       <NewsPreview />
