@@ -28,7 +28,7 @@ export default function Home() {
             NÔNG THÔN MỚI - ĐÔ THỊ VĂN MINH
           </p>
         </div>
-        <div className="absolute bottom-4 right-4 text-white">Tao conflict o feature B</div>
+        <div className="absolute bottom-4 right-4 text-white">Tao conflict o feature A + B</div>
       </div>
       <AboutPreview />
       <NewsPreview />
